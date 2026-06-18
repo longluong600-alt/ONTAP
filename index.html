@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn Tập Nghị Quyết Đại Hội XIV</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f6fa;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .quiz-container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 650px;
+      }
+      h1 {
+        font-size: 20px;
+        color: #c0392b;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+      }
+      h3 {
+        font-size: 14px;
+        color: #7f8c8d;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: normal;
+      }
+      .stats {
+        font-size: 14px;
+        font-weight: bold;
+        color: #2980b9;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .question-text {
+        font-size: 17px;
+        color: #2c3e50;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+      .btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn-answer {
+        background-color: #fff;
+        border: 2px solid #e2e8f0;
+        padding: 14px;
+        text-align: left;
+        font-size: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #4a5568;
+      }
+      .btn-answer:hover:not(:disabled) {
+        background-color: #edf2f7;
+        border-color: #cbd5e1;
+      }
+      .correct {
+        background-color: #2ecc71 !important;
+        color: white !important;
+        border-color: #27ae60 !important;
+      }
+      .wrong {
+        background-color: #e74c3c !important;
+        color: white !important;
+        border-color: #c0392b !important;
+      }
+      #next-btn {
+        margin-top: 25px;
+        background-color: #2980b9;
+        color: white;
+        border: none;
+        padding: 14px;
+        width: 100%;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        display: none;
+        transition: background 0.2s;
+      }
+      #next-btn:hover {
+        background-color: #3498db;
+      }
+      .result-box {
+        text-align: center;
+      }
+      .result-box h2 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+      }
+      .score-text {
+        font-size: 24px;
+        font-weight: bold;
+        color: #27ae60;
+        margin-bottom: 25px;
+      }
+      .restart-btn {
+        background-color: #16a085;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .restart-btn:hover {
+        background-color: #1abc9c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quiz-container">
+      <div id="quiz-box">
+        <h1>Hội thi tìm hiểu Nghị quyết Đại hội XIV</h1>
+        <h3>Phần thi kiến thức - Đảng bộ K02</h3>
+        <div class="stats">
+          <span id="progress">Câu hỏi: 1/50</span>
+          <span id="score-live">Đúng: 0</span>
+        </div>
+        <div class="question-text" id="question">Nội dung câu hỏi</div>
+        <div class="btn-container" id="answer-buttons"></div>
+        <button id="next-btn" onclick="nextQuestion()">
+          Câu tiếp theo &raquo;
+        </button>
+      </div>
+
+      <div id="result-box" style="display: none" class="result-box">
+        <h2>Chúc Mừng Bạn Đã Hoàn Thành!</h2>
+        <div class="score-text" id="final-score">Bạn đạt: 0/50 câu đúng</div>
+        <button class="restart-btn" onclick="location.reload()">
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const quizData = [
+        {
+          question:
+            "Câu 1: Nhận thức, tư duy mới về An ninh quốc gia được thể hiện xuyên suốt trong văn kiện đại hội XIV của Đảng?",
+          answers: [
+            "An ninh toàn diện",
+            "Chủ động từ sớm, từ xa",
+            "Tự chủ chiến lược",
+            "Tự chủ chiến lược về an ninh",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 2: Để thực hiện tự chủ chiến lược về an ninh, Đảng ta yêu cầu mấy trụ cột?",
+          answers: ["03 trụ cột", "04 trụ cột", "05 trụ cột", "06 trụ cột"],
+          correct: 2,
+        },
+        {
+          question:
+            "Câu 3: “Sợi chỉ đỏ” xuyên suốt tư duy an ninh quốc gia trong kỷ nguyên mới là gì?",
+          answers: [
+            "Lấy phát triển để ổn định, ổn định để phát triển nhanh, bền vững",
+            "Lấy phát triển ổn định để phát triển nhanh, bền vững",
+            "Lấy phát triển để phát triển bền vững",
+            "Lấy ổn định để phát triển nhanh, bền vững",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 4: Đại hội đại biểu toàn quốc lần thứ XIV của Đảng đã xác định bao nhiêu mục tiêu chiến lược gắn với các mốc kỷ niệm 100 năm của đất nước?",
+          answers: ["02 mục tiêu", "03 mục tiêu", "04 mục tiêu", "05 mục tiêu"],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 5: Nghị quyết Đại hội XIV của Đảng khẳng định kết quả thực hiện Nghị quyết Đại hội XIII về quốc phòng, an ninh là?",
+          answers: [
+            "Quốc phòng, an ninh không ngừng được củng cố, tăng cường",
+            "Quốc phòng, an ninh được củng cố vững chắc",
+            "Quốc phòng, an ninh được nâng tầm chiến lược",
+            "Quốc phòng, an ninh đạt được nhiều thành tựu quan trọng",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 6: Trong quan điểm chỉ đạo thứ hai của Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV của Đảng, nội dung về quốc phòng, an ninh được xác định như thế nào?",
+          answers: [
+            "Tăng cường quốc phòng, an ninh là nhiệm vụ then chốt",
+            "Tăng cường quốc phòng, an ninh và đẩy mạnh đối ngoại, hội nhập quốc tế là trọng yếu, thường xuyên",
+            "Tập trung đầu tư toàn diện cho quốc phòng, an ninh",
+            "Coi trọng xây dựng quốc phòng, an ninh và đối ngoại",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 7: Một trong những quan điểm quan trọng của Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV của Đảng về nhiệm vụ quốc phòng là gì?",
+          answers: [
+            "Bảo vệ vững chắc độc lập, chủ quyền đất nước",
+            "Tăng cường bảo vệ Tổ quốc",
+            "Bảo vệ Tổ quốc từ xa, từ sớm",
+            "Chủ động, kiên quyết, kiên trì đấu tranh bảo vệ vững chắc độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ quốc gia; bảo vệ Tổ quốc từ sớm, từ xa",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 8: Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV của Đảng đề ra mục tiêu phát triển chung đến năm 2045 về quốc phòng, an ninh là gì?",
+          answers: [
+            "Xây dựng nền quốc phòng, an ninh vững mạnh",
+            "Bảo đảm cao nhất lợi ích quốc gia - dân tộc; bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định để phát triển đất nước.",
+            "Giữ môi trường ổn định, tăng cường tiềm lực quốc phòng, an ninh",
+            "Tăng cường sức mạnh quốc phòng, an ninh",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 9: Nghị quyết Đại hội XIV của Đảng định hướng phát triển đất nước giai đoạn 2026 - 2030 về quốc phòng, an ninh là?",
+          answers: [
+            "Củng cố, phát triển quốc phòng, an ninh hiện đại, chính quy",
+            "Củng cố, tăng cường quốc phòng, an ninh; xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại",
+            "Phát triển quốc phòng, an ninh; xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại",
+            "Xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, tiến thẳng lên hiện đại",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 10: Chương trình hành động của Ban Chấp hành Trung ương Đảng thực hiện Nghị quyết Đại hội XIV của Đảng đã xác định mấy đột phá chiến lược?",
+          answers: [
+            "03 đột phá chiến lược",
+            "04 đột phá chiến lược",
+            "05 đột phá chiến lược",
+            "06 đột phá chiến lược",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 11: Một trong những nhiệm vụ trọng tâm trong nhiệm kỳ Đại hội XIV về quốc phòng, an ninh là?",
+          answers: [
+            "Xây dựng lực lượng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, một số lực lượng tiến thẳng lên hiện đại",
+            "Củng cố lực lượng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại",
+            "Xây dựng lực lượng Quân đội nhân dân, Công an nhân dân cách mạng, tinh nhuệ, hiện đại",
+            "Tiếp tục xây dựng lực lượng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 12: Định hướng phát triển đất nước giai đoạn 2026 - 2030, Nghị quyết Đại hội XIV xác định?",
+          answers: [
+            "Giữ vững an ninh chính trị, trật tự, an toàn xã hội; giữ vững và củng cố môi trường hòa bình, ổn định để xây dựng, phát triển đất nước",
+            "Giữ vững an ninh chính trị, trật tự, an toàn xã hội; củng cố môi trường hòa bình, ổn định để xây dựng, phát triển đất nước",
+            "Bảo đảm an ninh chính trị, trật tự an toàn xã hội, bảo vệ vững chắc nền an ninh, quốc phòng của đất nước",
+            "Bảo đảm an ninh, quốc phòng từ sớm, từ xa, tập trung tiềm lực xây dựng và phát triển đất nước phát triển nhanh và bền vững",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 13: Đại hội XIV của Đảng khẳng định kết quả thực hiện Nghị quyết Đại hội XIII về công tác an ninh là?",
+          answers: [
+            "Trong nhiệm kỳ qua, Việt Nam là quốc gia bảo đảm tuyệt đối về an ninh chính trị",
+            "Nhiệm kỳ 2020 - 2025, Việt Nam là quốc gia bảo đảm tuyệt đối an ninh, an toàn về chính trị",
+            "Trong nhiệm kỳ qua, Việt Nam là điểm sáng về ổn định chính trị, an ninh, an toàn và ổn định xã hội",
+            "Trong nhiệm kỳ qua, Việt Nam được quốc tế đánh giá cao là điểm sáng về ổn định chính trị, an ninh, an toàn và ổn định xã hội",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "Câu 14: Đảng xác định bao nhiêu nhiệm vụ trọng tâm trong nhiệm kỳ đại hội XIV?",
+          answers: ["05 nhiệm vụ", "06 nhiệm vụ", "07 nhiệm vụ", "08 nhiệm vụ"],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 15: “Phát triển văn hóa, con người là nền tảng” là nội dung trong quan điểm thứ mấy trong các quan điểm chỉ đạo tại Nghị quyết Đại hội XIV của Đảng?",
+          answers: ["Thứ 1", "Thứ 2", "Thứ 3", "Thứ 8"],
+          correct: 1,
+        },
+        {
+          question: "Câu 16: Đại hội XIV khẳng định?",
+          answers: [
+            "Phát huy sức mạnh văn hóa, con người thành nguồn lực nội sinh và động lực mạnh mẽ cho sự phát triển",
+            "Khơi dậy tiềm lực văn hóa, con người thành nguồn lực nội sinh và động lực mạnh mẽ cho sự phát triển",
+            "Đầu tư mạnh mẽ cho văn hóa, con người thành nguồn lực nội sinh và động lực mạnh mẽ cho sự phát triển",
+            "Xác định văn hóa, con người là chủ thể, trung tâm của sự phát triển.",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 17: Đại hội XIV xác định một trong những mục tiêu phát triển là?",
+          answers: [
+            "Từng bước nâng cao chất lượng toàn diện đời sống Nhân dân",
+            "Tạo đột phá toàn diện, nâng cao đời sống vật chất, tinh thần cho Nhân dân",
+            "Tập trung mọi nguồn lực để nâng cao đời sống vật chất, tinh thần cho Nhân dân",
+            "Cải thiện và nâng cao toàn diện đời sống Nhân dân",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 18: Một trong các mục tiêu, chỉ tiêu phát triển chủ yếu 5 năm 2026-2030 là?",
+          answers: [
+            "Chỉ số phát triển con người (HDI) phấn đấu đạt khoảng 0,8",
+            "Chỉ số phát triển con người (HDI) phấn đấu đạt khoảng 0,7",
+            "Chỉ số phát triển con người (HDI) phấn đấu đạt khoảng 0,9",
+            "Chỉ số phát triển con người (HDI) phấn đấu đạt khoảng 0,85",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 19: Mục tiêu của Đại hội XIV đề ra tỷ lệ người dân được hưởng chính sách khám sức khỏe hàng năm là bao nhiêu %?",
+          answers: ["95%", "97%", "98%", "100%"],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 20: Nghị quyết đề ra phấn đấu đạt tuổi thọ trung bình của người Việt Nam từ lúc sinh là bao nhiêu tuổi?",
+          answers: ["75 tuổi", "75,5 tuổi", "76 tuổi", "77 tuổi"],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 21: Dự thảo văn kiện Đại hội XIV xác định giai đoạn 2026 - 2030 là thời điểm quan trọng để đạt mục tiêu nào?",
+          answers: [
+            "Trở thành nước phát triển, thu nhập cao",
+            "Là nước đang phát triển, có công nghiệp hiện đại, thu nhập trung bình cao.",
+            "Hoàn thành công nghiệp hóa, hiện đại hóa đất nước",
+            "Thoát khỏi tình trạng nước kém phát triển",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 22: Trong công tác xây dựng Đảng, phương châm nào sau đây được đẩy mạnh để bảo vệ cán bộ dám nghĩ, dám làm?",
+          answers: [
+            "“Tự soi, tự sửa”",
+            "“6 dám” (Dám nghĩ, dám nói, dám làm, dám chịu trách nhiệm, dám đổi mới sáng tạo, dám đương đầu với khó khăn)",
+            "“Cần, kiệm, liêm, chính”",
+            "“Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh”",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 23: Về môi trường, Nghị quyết Đại hội XIV đề ra về tỷ lệ che phủ rừng duy trì ở mức bao nhiêu %?",
+          answers: ["40%", "42%", "45%", "47%"],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 24: Phương châm hành động của Đại hội đại biểu toàn quốc lần thứ XIV của Đảng là gì?",
+          answers: [
+            "“Đoàn kết - Dân chủ - Kỷ cương - Đột phá - Phát triển”",
+            "“Đoàn kết - Dân chủ - Kỷ cương - Phát triển”",
+            "“Đoàn kết - Dân chủ - Đột phá - Phát triển”",
+            "“Đoàn kết - Kỷ cương - Đột phá - Phát triển”",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 25: Văn kiện Đại hội XIV xác định động lực chính cho tăng trưởng trong kỷ nguyên mới là gì?",
+          answers: [
+            "Khai thác tài nguyên thiên nhiên",
+            "Nguồn vốn đầu tư nước ngoài (FDI)",
+            "Khoa học công nghệ, đổi mới sáng tạo và chuyển đổi số",
+            "Xuất khẩu nông sản",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "Câu 26: Tại Đại hội XIV đã lựa chọn bầu ra bao nhiêu đồng chí Ủy viên Bộ Chính trị?",
+          answers: ["16", "18", "19", "20"],
+          correct: 2,
+        },
+        {
+          question:
+            "Câu 27: Đột phá chiến lược về nguồn nhân lực trong nhiệm kỳ Đại hội XIV của Đảng có điểm gì nổi bật so với các nhiệm kỳ trước?",
+          answers: [
+            "Tập trung vào phổ cập giáo dục",
+            "Tập trung vào nhân lực chất lượng cao cho các ngành công nghiệp mới (bán dẫn, AI, năng lượng sạch)",
+            "Ưu tiên nhân lực lao động chân tay để giảm thất nghiệp",
+            "Chỉ đào tạo cán bộ quản lý hành chính",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 28: Đại hội XIV của Đảng xác định vai trò của văn hóa là gì?",
+          answers: [
+            "Lĩnh vực bổ trợ cho kinh tế",
+            "Nền tảng tinh thần của xã hội",
+            "Hoạt động giải trí",
+            "Công cụ tuyên truyền",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 29: Trong Nghị quyết Đại hội XIV, vị trí của Văn hóa được xác định là gì?",
+          answers: [
+            "Nguồn lực nội sinh quan trọng",
+            "Yếu tố thứ yếu",
+            "Lĩnh vực phụ thuộc",
+            "Không liên quan đến phát triển",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 30: Đại hội XIV của Đảng xác định “Phát triển văn hóa phải đặt ngang tầm với” những trụ cột nào?",
+          answers: ["Kinh tế", "Chính trị", "Xã hội", "Cả A, B, C đúng"],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 31: Mục tiêu xây dựng con người Việt Nam thời kỳ mới cần hướng tới là gì?",
+          answers: [
+            "Phát triển toàn diện",
+            "Chỉ chú trọng kinh tế",
+            "Chỉ chú trọng thể chất",
+            "Chỉ chú trọng học vấn",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 32: Một trong những nhiệm vụ trọng tâm về văn hóa trong Đại hội XIV của Đảng là gì?",
+          answers: [
+            "Bảo tồn và phát huy bản sắc dân tộc",
+            "Tăng cường hội nhập",
+            "Tăng cường giao lưu quốc tế",
+            "Tăng cường văn hóa truyền thống",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 33: Theo Nghị quyết Đại hội XIV của Đảng: Để phát triển văn hóa trong bối cảnh chuyển đổi số, văn hóa cần điều kiện nào sau đây?",
+          answers: [
+            "Ứng dụng công nghệ số",
+            "Đổi mới cách làm cũ",
+            "Tách khỏi công nghệ",
+            "Tăng cường truyền thông",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 34: Đại hội XIV của Đảng xác định: “Phẩm chất quan trọng của con người Việt Nam được nhấn mạnh cần phải có là gì?",
+          answers: [
+            "Tinh thần yêu nước và đạo đức trí tuệ",
+            "Thượng tôn pháp luật và trách nhiệm công dân",
+            "Các kỹ năng và năng lực thời đại",
+            "Cả A, B, C",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 35: Đại hội XIV của Đảng xác định “Phát triển văn hóa cần phải gắn với mục tiêu nào?",
+          answers: [
+            "Tăng trưởng bền vững",
+            "Phát triển nhanh và bền vững đất nước",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 36: Theo Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV của Đảng, tổng tích lũy tài sản của nước ta giai đoạn 2026-2030 phấn đấu đạt khoảng bao nhiêu phần trăm GDP?",
+          answers: ["35-36%", "35-40%", "30-35%", "40-45%"],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 37: Trong Nghị quyết Đại hội XIV của Đảng “Vị trí, vai trò của giáo dục và đào tạo được xác định là gì?",
+          answers: [
+            "Chính sách xã hội",
+            "Quốc sách hàng đầu",
+            "Dịch vụ công",
+            "Nghĩa vụ cá nhân",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 38: Đại hội XIV của Đảng xác định mục tiêu của giáo dục trong giai đoạn mới là gì?",
+          answers: [
+            "Phát triển nguồn nhân lực chất lượng cao",
+            "Đào tạo đại trà",
+            "Tập trung đào tạo bậc Đại học",
+            "Hội nhập quốc tế",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 39: Đại hội đại biểu toàn quốc lần thứ XIV của Đảng xác định nhiệm vụ đổi mới giáo dục và đào tạo theo hướng nào?",
+          answers: [
+            "Đổi mới toàn diện, căn bản",
+            "Đổi mới đào tạo đại học",
+            "Đổi mới sách giáo khoa",
+            "Đào tạo nhiều Tiến sĩ",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 40: Trong định hướng phát triển giáo dục theo Đại hội XIV của Đảng thì giáo dục cần phát triển năng lực gì?",
+          answers: [
+            "Tư duy sáng tạo",
+            "Thích ứng",
+            "Học tập suốt đời",
+            "Cả A, B, C",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 41: Trong Nghị quyết đại hội XIV của Đảng đã đề ra bao nhiêu nội dung đổi mới trong tư duy quản lý phát triển nền kinh tế của đất nước?",
+          answers: ["02 nội dung", "03 nội dung", "04 nội dung", "05 nội dung"],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 42: Nghị quyết Đại hội XIV của Đảng đã đề ra yêu cầu để phát triển Giáo dục thì cần gắn với những nội dung gì?",
+          answers: [
+            "Phát triển con người",
+            "Phát triển kinh tế",
+            "Công bằng xã hội",
+            "Cả A, B, C",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 43: Đại hội đại biểu toàn quốc lần thứ XIV của Đảng định hướng đưa Việt Nam trở thành nước phát triển, có thu nhập cao vào năm nào?",
+          answers: ["2035", "2040", "2045", "2050"],
+          correct: 2,
+        },
+        {
+          question:
+            "Câu 44: Nghị quyết đại hội XIV đã xác định về mục tiêu phát triển của nước ta là gì?",
+          answers: [
+            "Lấy khoa học, công nghệ đổi mới sáng tạo và chuyển đổi số là động lực chính của tăng trưởng",
+            "Lấy khoa học, công nghệ đổi mới sáng tạo là động lực chính của tăng trưởng",
+            "Lấy công nghệ đổi mới sáng tạo và chuyển đổi số là động lực chính của tăng trưởng",
+            "Lấy đổi mới sáng tạo và chuyển đổi số là động lực chính của tăng trưởng",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 45: Đại hội XIV của Đảng xác định “Mục tiêu giáo dục đạo đức, lối sống cho học sinh, sinh viên” nhằm?",
+          answers: [
+            "Phát triển toàn diện",
+            "Nâng cao thành tích học tập",
+            "Tập trung thi cử",
+            "Nâng cao kiến thức",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 46: Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV của Đảng xác định mục tiêu đến năm 2030 đưa nước ta trở thành nước?",
+          answers: [
+            "Đang phát triển, có công nghiệp hiện đại, thu nhập trung bình cao",
+            "Đang phát triển, có công nghiệp tương đối hiện đại, thu nhập trung bình cao",
+            "Phát triển, có công nghiệp tương đối hiện đại, thu nhập trung bình cao",
+            "Phát triển, có công nghiệp hiện đại, thu nhập trung bình cao",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Câu 47: Nghị quyết Đại hội XIV đã đề ra mục tiêu phấn đấu tăng trưởng tổng sản phẩm trong nước (GDP) bình quân cho giai đoạn 2026 - 2030 là bao nhiêu %?",
+          answers: ["5% trở lên", "10% trở lên", "15% trở lên", "20% trở lên"],
+          correct: 1,
+        },
+        {
+          question:
+            "Câu 48: Nghị quyết Đại hội XIV đã đề ra tỷ lệ lao động qua đào tạo có bằng cấp, chứng chỉ đạt bao nhiêu %?",
+          answers: ["30-35%", "25-30%", "35-40%", "40-45%"],
+          correct: 2,
+        },
+        {
+          question:
+            "Câu 49: Nghị quyết đại hội XIV khẳng định về đẩy mạnh xây dựng xã hội học tập, học tập suốt đời, phát triển các mô hình, phương thức, phong trào học tập theo hướng?",
+          answers: [
+            "Đa dạng hóa các đối tượng, từng địa phương",
+            "Phù hợp với các đối tượng, từng địa phương",
+            "Phong phú, phù hợp với các đối tượng, từng địa phương",
+            "Đa dạng hóa, phù hợp với các đối tượng, từng địa phương.",
+          ],
+          correct: 3,
+        },
+        {
+          question:
+            "Câu 50: Nghị quyết Đại hội XIV xác định xây dựng và phát triển nền văn hóa Việt Nam theo hướng?",
+          answers: [
+            "Tiên tiến, đậm đà bản sắc dân tộc",
+            "Tiên tiến, mang bản sắc dân tộc",
+            "Hòa nhập nhưng vẫn mang bản sắc dân tộc",
+            "Hòa nhập, đậm đà bản sắc dân tộc",
+          ],
+          correct: 0,
+        },
+      ];
+
+      let currentQuestionIndex = 0;
+      let score = 0;
+
+      const questionElement = document.getElementById("question");
+      const answerButtonsElement = document.getElementById("answer-buttons");
+      const nextButton = document.getElementById("next-btn");
+      const progressElement = document.getElementById("progress");
+      const scoreLiveElement = document.getElementById("score-live");
+
+      function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        showQuestion(quizData[currentQuestionIndex]);
+      }
+
+      function showQuestion(quiz) {
+        progressElement.innerText = `Câu hỏi: ${currentQuestionIndex + 1}/${quizData.length}`;
+        scoreLiveElement.innerText = `Đúng: ${score}`;
+        questionElement.innerText = quiz.question;
+        answerButtonsElement.innerHTML = "";
+        nextButton.style.display = "none";
+
+        quiz.answers.forEach((answer, index) => {
+          const button = document.createElement("button");
+          button.innerText = answer;
+          button.classList.add("btn-answer");
+          button.addEventListener("click", () =>
+            selectAnswer(index, quiz.correct, button),
+          );
+          answerButtonsElement.appendChild(button);
+        });
+      }
+
+      function selectAnswer(selectedIndex, correctIndex, selectedButton) {
+        const buttons = answerButtonsElement.querySelectorAll(".btn-answer");
+        buttons.forEach((btn) => (btn.disabled = true));
+
+        if (selectedIndex === correctIndex) {
+          selectedButton.classList.add("correct");
+          score++;
+          scoreLiveElement.innerText = `Đúng: ${score}`;
+        } else {
+          selectedButton.classList.add("wrong");
+          buttons[correctIndex].classList.add("correct");
+        }
+        nextButton.style.display = "block";
+      }
+
+      function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizData.length) {
+          showQuestion(quizData[currentQuestionIndex]);
+        } else {
+          showResult();
+        }
+      }
+
+      function showResult() {
+        document.getElementById("quiz-box").style.display = "none";
+        document.getElementById("result-box").style.display = "block";
+        document.getElementById("final-score").innerText =
+          `Bạn trả lời đúng ${score}/${quizData.length} câu.`;
+      }
+
+      // Chạy ứng dụng
+      startQuiz();
+    </script>
+  </body>
+</html>
